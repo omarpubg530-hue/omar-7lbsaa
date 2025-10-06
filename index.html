@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة عمر حلبسة - تسجيل الدخول</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .background-animation {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(52, 152, 219, 0.1);
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .circle:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            top: -150px;
+            left: -150px;
+            animation-delay: 0s;
+        }
+
+        .circle:nth-child(2) {
+            width: 200px;
+            height: 200px;
+            bottom: -100px;
+            right: -100px;
+            animation-delay: 4s;
+        }
+
+        .circle:nth-child(3) {
+            width: 150px;
+            height: 150px;
+            top: 50%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-50px) scale(1.1); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 450px;
+            width: 90%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo img {
+            width: 120px;
+            height: auto;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+        }
+
+        .logo h1 {
+            font-size: 28px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+        }
+
+        .logo p {
+            font-size: 14px;
+            color: #a0aec0;
+        }
+
+        .form-container {
+            display: none;
+        }
+
+        .form-container.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #e2e8f0;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .form-group input::placeholder {
+            color: #a0aec0;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .toggle-form {
+            text-align: center;
+            margin-top: 20px;
+            color: #a0aec0;
+            font-size: 14px;
+        }
+
+        .toggle-form a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .toggle-form a:hover {
+            color: #764ba2;
+        }
+
+        .forgot-password {
+            text-align: left;
+            margin-top: 10px;
+        }
+
+        .forgot-password a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 13px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .forgot-password a:hover {
+            color: #764ba2;
+        }
+
+        .welcome-message {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            display: none;
+            animation: slideIn 0.5s ease, slideOut 0.5s ease 2.5s;
+        }
+
+        .welcome-message.show {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+        }
+
+        .welcome-message h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .welcome-message p {
+            font-size: 14px;
+            color: #e2e8f0;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            .logo h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-animation">
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+    </div>
+
+    <div class="welcome-message" id="welcomeMessage">
+        <h3>مرحباً بك <span id="welcomeName"></span></h3>
+        <p>تم تسجيل الدخول بنجاح</p>
+    </div>
+
+    <div class="container">
+        <div class="logo">
+            <img src="https://i.postimg.cc/hvYzWz2w/image.png" alt="منصة عمر حلبسة">
+            <h1>منصة عمر حلبسة</h1>
+            <p>إلى التفوق</p>
+        </div>
+
+        <!-- Login Form -->
+        <div class="form-container active" id="loginForm">
+            <h2 style="margin-bottom: 25px; text-align: center;">تسجيل الدخول</h2>
+            <form onsubmit="login(event)">
+                <div class="form-group">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" id="loginEmail" placeholder="أدخل بريدك الإلكتروني" required>
+                </div>
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <input type="password" id="loginPassword" placeholder="أدخل كلمة المرور" required>
+                </div>
+                <div class="forgot-password">
+                    <a onclick="showForgotPassword()">نسيت كلمة المرور؟</a>
+                </div>
+                <button type="submit" class="btn">تسجيل الدخول</button>
+            </form>
+            <div class="toggle-form">
+                ليس لديك حساب؟ <a onclick="showSignup()">إنشاء حساب جديد</a>
+            </div>
+        </div>
+
+        <!-- Signup Form -->
+        <div class="form-container" id="signupForm">
+            <h2 style="margin-bottom: 25px; text-align: center;">إنشاء حساب جديد</h2>
+            <form onsubmit="signup(event)">
+                <div class="form-group">
+                    <label>اسم الطالب</label>
+                    <input type="text" id="signupName" placeholder="أدخل اسمك الكامل" required>
+                </div>
+                <div class="form-group">
+                    <label>رقم الهاتف</label>
+                    <input type="tel" id="signupPhone" placeholder="أدخل رقم هاتفك" required>
+                </div>
+                <div class="form-group">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" id="signupEmail" placeholder="أدخل بريدك الإلكتروني" required>
+                </div>
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <input type="password" id="signupPassword" placeholder="أدخل كلمة مرور قوية" required>
+                </div>
+                <button type="submit" class="btn">إنشاء الحساب</button>
+            </form>
+            <div class="toggle-form">
+                لديك حساب بالفعل؟ <a onclick="showLogin()">تسجيل الدخول</a>
+            </div>
+        </div>
+
+        <!-- Forgot Password Form -->
+        <div class="form-container" id="forgotForm">
+            <h2 style="margin-bottom: 25px; text-align: center;">إعادة تعيين كلمة المرور</h2>
+            <form onsubmit="resetPassword(event)">
+                <div class="form-group">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" id="forgotEmail" placeholder="أدخل بريدك الإلكتروني" required>
+                </div>
+                <div class="form-group">
+                    <label>كلمة المرور الجديدة</label>
+                    <input type="password" id="newPassword" placeholder="أدخل كلمة المرور الجديدة" required>
+                </div>
+                <button type="submit" class="btn">تحديث كلمة المرور</button>
+            </form>
+            <div class="toggle-form">
+                <a onclick="showLogin()">العودة لتسجيل الدخول</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Store users data
+        let users = JSON.parse(localStorage.getItem('users')) || {};
+        let currentUser = null;
+
+        function showLogin() {
+            document.getElementById('loginForm').classList.add('active');
+            document.getElementById('signupForm').classList.remove('active');
+            document.getElementById('forgotForm').classList.remove('active');
+        }
+
+        function showSignup() {
+            document.getElementById('signupForm').classList.add('active');
+            document.getElementById('loginForm').classList.remove('active');
+            document.getElementById('forgotForm').classList.remove('active');
+        }
+
+        function showForgotPassword() {
+            document.getElementById('forgotForm').classList.add('active');
+            document.getElementById('loginForm').classList.remove('active');
+            document.getElementById('signupForm').classList.remove('active');
+        }
+
+        function signup(e) {
+            e.preventDefault();
+            const name = document.getElementById('signupName').value;
+            const phone = document.getElementById('signupPhone').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+
+            if (users[email]) {
+                alert('هذا البريد الإلكتروني مسجل بالفعل!');
+                return;
+            }
+
+            users[email] = {
+                name: name,
+                phone: phone,
+                email: email,
+                password: password,
+                balance: 0,
+                profileImage: 'https://via.placeholder.com/150/667eea/ffffff?text=' + name.charAt(0)
+            };
+
+            localStorage.setItem('users', JSON.stringify(users));
+            alert('تم إنشاء الحساب بنجاح! يمكنك الآن تسجيل الدخول');
+            showLogin();
+            document.getElementById('signupForm').reset();
+        }
+
+        function login(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            if (!users[email]) {
+                alert('البريد الإلكتروني غير مسجل!');
+                return;
+            }
+
+            if (users[email].password !== password) {
+                alert('كلمة المرور غير صحيحة!');
+                return;
+            }
+
+            currentUser = users[email];
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            
+            const firstName = currentUser.name.split(' ')[0];
+            document.getElementById('welcomeName').textContent = firstName;
+            document.getElementById('welcomeMessage').classList.add('show');
+
+            setTimeout(() => {
+                window.location.href = 'home.html';
+            }, 3000);
+        }
+
+        function resetPassword(e) {
+            e.preventDefault();
+            const email = document.getElementById('forgotEmail').value;
+            const newPassword = document.getElementById('newPassword').value;
+
+            if (!users[email]) {
+                alert('البريد الإلكتروني غير مسجل!');
+                return;
+            }
+
+            users[email].password = newPassword;
+            localStorage.setItem('users', JSON.stringify(users));
+            alert('تم تحديث كلمة المرور بنجاح!');
+            showLogin();
+            document.getElementById('forgotForm').reset();
+        }
+    </script>
+</body>
+</html>
